@@ -30,5 +30,27 @@ namespace FizzBuzz.Tests {
 
       Assert.Throws<ArgumentException>(() => detector.getOverlappings(input));
     }
+
+    [Fact]
+    public void TestBuzz() {
+      var detector = new FizzBuzzDetector();
+      var result = detector.getOverlappings("One two three four five");
+
+      Assert.Equal("One two Fizz four Buzz", result.Output);
+      Assert.Equal(2, result.Count);
+    }
+
+    [Fact]
+    public void TestFizzBuzz() {
+      var detector = new FizzBuzzDetector();
+      var result = detector.getOverlappings(
+          "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15");
+
+      Assert.Equal(
+          "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz",
+          result.Output);
+      Assert.Equal(7, result.Count);
+    }
+    
   }
 }
